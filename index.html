@@ -56,9 +56,26 @@
 #strokeStage svg{display:block;width:100%;aspect-ratio:1;background:white;border:1px solid #a4bbac;border-radius:5px}
 #strokeStage figcaption{font-size:14px;color:var(--green);margin-top:4px}
 @media(max-width:480px){#strokeDialog{padding:14px}}
-</style></head><body><header><div class="brand"><div><h1>Ting · 中文教学工作台</h1><div class="sub">教学版 1.1.5</div></div></div><div class="tools"><button id="archiveBtn">课堂档案</button><button id="backupBtn">备份</button><button id="fullBtn">教学全屏</button><button class="primary" id="reviewBtn">整理与归档</button></div></header><main class="workspace"><div class="context"><label>学生 <input id="student" placeholder="姓名或代号"></label><label>主题 <input id="topic" value="如何得体地拒绝别人"></label><span class="badge">本地草稿</span><span id="status" class="status">未连接网络服务</span></div><div class="panes" id="panes"><section class="pane"><div class="panehead"><div><h2>互动讲义</h2></div></div><div id="pdfArea" class="hide"><div id="paper"><canvas id="pdfCanvas"></canvas></div><div class="tools" id="pdfBar"><button id="back">上一页</button><input type="number" min="1" id="jump" aria-label="PDF 页码"><span id="total"></span><button id="go">跳转</button><button id="forward">下一页</button><button id="minus">−</button><span id="zoom"></span><button id="plus">＋</button><button id="expand">全屏</button></div></div><div class="slide" id="slide"><div class="eyebrow" id="slideNo"></div><h3 id="slideTitle"></h3><div class="slidebody" id="slideBody"></div><div id="slideEn" class="hide"></div><div class="example hide" id="slideExample"></div></div><div class="foot"><button id="prev">← 上一页</button><button id="reveal" style="align-self:flex-start">显示参考表达</button><span id="count" class="hint"></span><button id="next">下一页 →</button></div><div id="sources" class="tools"><button id="native">互动讲义</button><button id="importPdf">导入 PDF</button><input type="file" class="hide" id="pdfFile" accept=".pdf,application/pdf"><button id="resume" disabled>查看 PDF</button><button id="editSlide">编辑本页</button><button id="addSlide">＋ 新页</button><button id="englishBtn">显示英文</button><span class="hint" id="pdfStatus" role="status"></span></div>
+#strokePaper{display:none}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body.strokePrinting{margin:0!important;padding:0!important;display:block!important;height:auto!important;overflow:visible!important;background:white;color:#222}
+ body.strokePrinting>:not(#strokePaper){display:none!important}
+ body.strokePrinting dialog::backdrop{display:none!important;background:transparent}
+ body.strokePrinting #strokePaper{display:block!important;direction:ltr;text-align:center}
+ #strokePaper section{break-inside:avoid;page-break-inside:avoid}
+ #strokePaper section+section{break-before:page;page-break-before:always}
+ #strokePaper h2{margin:0 0 3mm;font-size:19pt;line-height:1.3}
+ #strokePaper p{font-size:10pt;margin:0 0 5mm;line-height:1.4}
+ #strokePaper figure{display:inline-block;vertical-align:top;break-inside:avoid;page-break-inside:avoid;width:var(--cell);margin:0 1.5mm 3mm}
+ #strokePaper svg{display:block;width:var(--cell);height:var(--cell);border:1px solid #777;box-sizing:border-box}
+ #strokePaper figcaption{display:block!important;height:6mm;font-size:11pt;line-height:6mm}
+ #strokePaper path{fill:#666}
+ #strokePaper path:last-child{fill:#050505;stroke:#050505;stroke-width:5;stroke-linejoin:round}
+}
+</style></head><body><header><div class="brand"><div><h1>Ting · 中文教学工作台</h1><div class="sub">教学版 1.1.6</div></div></div><div class="tools"><button id="archiveBtn">课堂档案</button><button id="backupBtn">备份</button><button id="fullBtn">教学全屏</button><button class="primary" id="reviewBtn">整理与归档</button></div></header><main class="workspace"><div class="context"><label>学生 <input id="student" placeholder="姓名或代号"></label><label>主题 <input id="topic" value="如何得体地拒绝别人"></label><span class="badge">本地草稿</span><span id="status" class="status">未连接网络服务</span></div><div class="panes" id="panes"><section class="pane"><div class="panehead"><div><h2>互动讲义</h2></div></div><div id="pdfArea" class="hide"><div id="paper"><canvas id="pdfCanvas"></canvas></div><div class="tools" id="pdfBar"><button id="back">上一页</button><input type="number" min="1" id="jump" aria-label="PDF 页码"><span id="total"></span><button id="go">跳转</button><button id="forward">下一页</button><button id="minus">−</button><span id="zoom"></span><button id="plus">＋</button><button id="expand">全屏</button></div></div><div class="slide" id="slide"><div class="eyebrow" id="slideNo"></div><h3 id="slideTitle"></h3><div class="slidebody" id="slideBody"></div><div id="slideEn" class="hide"></div><div class="example hide" id="slideExample"></div></div><div class="foot"><button id="prev">← 上一页</button><button id="reveal" style="align-self:flex-start">显示参考表达</button><span id="count" class="hint"></span><button id="next">下一页 →</button></div><div id="sources" class="tools"><button id="native">互动讲义</button><button id="importPdf">导入 PDF</button><input type="file" class="hide" id="pdfFile" accept=".pdf,application/pdf"><button id="resume" disabled>查看 PDF</button><button id="editSlide">编辑本页</button><button id="addSlide">＋ 新页</button><button id="englishBtn">显示英文</button><span class="hint" id="pdfStatus" role="status"></span></div>
 </section><div class="splitter" id="splitter" title="拖动调整宽度"></div><section class="pane"><div class="panehead"><h2>实时白板</h2><button id="fontBtn" title="切换白板字号">字号</button></div><div class="whitewrap"><div class="boardmain"><div class="entries" id="entries"></div><div class="tools boardNav"><button id="bp">上一页</button><span id="bn"></span><button id="bf">下一页</button><button id="newBoard">＋ 新白板</button></div><div class="preview" id="preview"></div><div class="inputbox"><textarea id="typing" placeholder="输入中文，即时显示带声调的拼音……"></textarea><div class="inputrow"><input id="english" placeholder="英文释义（选填）"><button class="primary" id="addNote">添加</button></div></div></div><aside class="vertical"><button id="focusInput"><span>＋</span>输入</button><button id="togglePy" class="active"><span>ā</span>拼音</button><button id="toggleTrad"><span>繁</span>简繁对照</button><button id="strokeOpen"><span>永</span>笔顺演示</button><button id="undo"><span>↶</span>撤销</button><button id="redo"><span>↷</span>重做</button><button id="clear"><span>×</span>清空</button></aside></div><div class="foot"><span class="hint"><button id="single">本页 PNG</button> <button id="all">全部 ZIP</button></span><button id="reviewBoard">审核与导出</button></div></section></div><div class="footerinfo">无需账号或付费接口 · 浏览器本地储存可能被清理，请定期备份。按键或功能暂未实现时不会显示。</div></main>
-<dialog id="strokeDialog" style="width:min(760px,94vw);max-height:90dvh;overflow:auto"><h2>笔顺演示</h2><div class="tools"><input id="strokeChar" aria-label="单个汉字" placeholder="输入一个汉字" style="width:9em" value="永"><button class="primary" id="strokeShow">查看笔顺</button><button data-close="strokeDialog">关闭</button></div><p role="status" id="strokeMsg"></p><div id="strokeStage" style="text-align:center"></div><p class="hint">字形 © 1999 Arphic Technology Co., Ltd. 无担保，可按<a href="./strokes/data/ARPHICPL.TXT" target="_blank" rel="noopener">文鼎公共许可</a>再分发。</p></dialog><dialog id="slideDlg"><h2>编辑讲义</h2><label>标题</label><input id="eTitle"><label>正文 / 提问</label><textarea id="eBody"></textarea><label>参考表达（上课时点击显示）</label><textarea id="eExample"></textarea><label>英文释义（选填）<textarea id="eEn"></textarea></label><div class="dlgfoot"><button id="deleteSlide">删除本页</button><button data-close="slideDlg">取消</button><button class="primary" id="saveSlide">保存</button></div></dialog>
+<dialog id="strokeDialog" style="width:min(760px,94vw);max-height:90dvh;overflow:auto"><h2>笔顺演示</h2><div class="tools"><input id="strokeChar" aria-label="单个汉字" placeholder="输入一个汉字" style="width:9em" value="永"><button class="primary" id="strokeShow">查看笔顺</button><button id="strokePrint" disabled>导出笔顺</button><button data-close="strokeDialog">关闭</button></div><p role="status" id="strokeMsg"></p><p id="printHelp" class="hint" hidden>可在系统打印窗口打印。若有“存储为 PDF”选项，也可保存文件。若窗口未打开，请保持此面板开启，使用浏览器菜单中的“打印”。</p><div id="strokeStage" style="text-align:center"></div><p class="hint">字形 © 1999 Arphic Technology Co., Ltd. 无担保，可按<a href="./strokes/data/ARPHICPL.TXT" target="_blank" rel="noopener">文鼎公共许可</a>再分发。</p></dialog><dialog id="slideDlg"><h2>编辑讲义</h2><label>标题</label><input id="eTitle"><label>正文 / 提问</label><textarea id="eBody"></textarea><label>参考表达（上课时点击显示）</label><textarea id="eExample"></textarea><label>英文释义（选填）<textarea id="eEn"></textarea></label><div class="dlgfoot"><button id="deleteSlide">删除本页</button><button data-close="slideDlg">取消</button><button class="primary" id="saveSlide">保存</button></div></dialog>
 <dialog id="noteDlg"><h2>编辑白板记录</h2><label>简体中文</label><textarea id="nText"></textarea><label>拼音修正（每个汉字一个音节，以空格分开；留空自动生成）</label><input id="nPinyin"><label>繁体修正（留空自动生成）</label><textarea id="nTrad"></textarea><label>英文释义（选填）</label><input id="nEnglish"><div class="dlgfoot"><button data-close="noteDlg">取消</button><button class="primary" id="saveNote">确认修改</button></div></dialog>
 <dialog id="reviewDlg"><h2>课堂记录 · 审核</h2><p class="hint">以下是按讲义与白板汇总的草稿。可以删减、补充或改写；确认后才保存为正式档案。导出以审核后的内容为准。</p><textarea class="reviewarea" id="reviewText"></textarea><div class="dlgfoot"><button data-close="reviewDlg">返回课堂</button><button class="primary" id="confirmArchive">确认归档</button></div><div id="exportPanel" class="hide"><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div class="hint" id="confirmedHint">已确认归档 · 可下载</div><div class="tools" style="margin-top:8px"><button id="exportPNG">导出 PNG 图片</button><button id="exportDOCX">导出 Word（DOCX）</button><button id="exportMD">导出 Markdown</button></div></div></dialog>
 <dialog id="archiveDlg"><h2>课堂档案</h2><p class="hint">仅在本浏览器保存；建议定期下载备份。</p><div id="archives"></div><div class="dlgfoot"><button id="restoreBtn">恢复备份</button><button data-close="archiveDlg">关闭</button></div></dialog><input type="file" id="restoreFile" accept="application/json" class="hide">
@@ -215,7 +232,20 @@ new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(paint,100)}).observ
 const dlg=$('strokeDialog'),stage=$('strokeStage'),msg=$('strokeMsg')
 let strokeRun=0
 $('strokeOpen').onclick=()=>dlg.showModal()
+const paper=make('div')
+paper.id='strokePaper'
+document.body.append(paper)
+$('strokePrint').onclick=()=>{
+ if(!paper.children.length)return
+ document.body.classList.add('strokePrinting')
+ $('printHelp').hidden=false
+ try{window.print()}catch{ $('printHelp').textContent='请保持此面板开启，使用浏览器菜单中的“打印”。' }
+}
 function stopStroke(){
+ document.body.classList.remove('strokePrinting')
+ paper.replaceChildren()
+ $('strokePrint').disabled=true
+ $('printHelp').hidden=true
  strokeRun++;stage.replaceChildren();msg.textContent=''
 }
 dlg.onclose=stopStroke
@@ -251,6 +281,16 @@ $('strokeShow').onclick=async()=>{
    tile.append(square,make('figcaption','',String(i+1)))
    stage.append(tile)
  })
+ const n=strokes.length
+ const mm=n<=1?80:n<=4?66:n<=9?54:n<=16?41:n<=25?33:27
+ paper.style.setProperty('--cell',mm+'mm')
+ for(let i=0;i<n;i+=36){
+   const sheet=make('section')
+   sheet.append(make('h2','',ch+' · 笔顺练习 · 共 '+n+' 笔'),make('p','','按编号从左向右阅读，黑色为新增笔画，灰色为此前笔画。'))
+   for(const tile of Array.from(stage.children).slice(i,i+36))sheet.append(tile.cloneNode(true))
+   paper.append(sheet)
+ }
+ $('strokePrint').disabled=false
  msg.textContent=ch+' · 共 '+strokes.length+' 笔，红色为本格新增的一笔。'
  dlg.scrollTop=0
  }catch{if(id===strokeRun)msg.textContent='字形加载失败，请检查网络后重试'}
